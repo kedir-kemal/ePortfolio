@@ -25,7 +25,7 @@ export default function ProjectDetail() {
   const p = projects.find((x) => x.slug === slug)
   if (!p) return <NotFound />
   return (
-    <main id="main" className="mx-auto max-w-4xl px-5 py-12">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-4xl px-5 py-12">
       <Link to="/" state={{ scroll: 'projects' }} className="inline-flex items-center gap-2 text-accent"><ArrowLeft size={18} aria-hidden /> All projects</Link>
       <div className="mt-6 overflow-hidden rounded-xl border border-line"><Thumb p={p} /></div>
       <span className={`mt-6 inline-block rounded-full px-3 py-0.5 text-sm ${statusClass(p.status)}`}>{p.status}</span>

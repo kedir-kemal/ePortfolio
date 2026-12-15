@@ -25,7 +25,7 @@ export default function Hero() {
           )}
         </div>
         <div>
-          <h1 className="text-5xl font-bold md:text-6xl">{site.name}</h1>
+          <h1 className="text-4xl font-bold sm:text-5xl md:text-6xl">{site.name}</h1>
           <p className="mt-3 text-xl font-medium text-accent">{site.role}</p>
           <p className="mt-6 max-w-[62ch] text-lg">{site.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">

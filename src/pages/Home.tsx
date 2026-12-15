@@ -17,7 +17,7 @@ export default function Home() {
     if (id) setTimeout(() => scrollToId(id), 50)
   }, [state])
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <Hero />
       <About />
       <Education />

@@ -70,7 +70,7 @@ export default function Header() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="border-t border-line bg-bg px-5 pb-4 lg:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-t border-line bg-bg px-5 pb-4 lg:hidden">
           {site.nav.map((n) => link(n.id, n.label, true))}
         </nav>
       )}
