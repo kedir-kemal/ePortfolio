@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-tint: var(--tint);
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #fafbfa; --surface: #ffffff; --ink: #0f1b2d; --muted: #435465; --line: #d5dfdb;
+  --accent: #1c7048; --accent-ink: #ffffff; --tint: #edf3f0; --ochre: #7d5200;
+  --f1: #cfe3d4; --f2: #e6ddb8; --f3: #b7d3bf; --f4: #dccfa0; --f5: #c4dccb; --f6: #efe9cf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1420; --surface: #101c2b; --ink: #e8eef2; --muted: #a6b4c0; --line: #243750;
+    --accent: #4cc38a; --accent-ink: #06210f; --tint: #132538; --ochre: #e3b65a;
+    --f1: #1d3a33; --f2: #3a3a22; --f3: #24453b; --f4: #46401f; --f5: #1b3a30; --f6: #33321c;
+  }
+}
+
+html { font-size: 112.5%; scroll-behavior: auto; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.1; }
+section[id], main[id] { scroll-margin-top: 5.5rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+a { text-underline-offset: 3px; }
+
+/* Visible placeholder marker: dashed amber outline so it can't pass for real content */
+.ph { display: inline; padding: 0.05em 0.4em; border: 1.5px dashed var(--ochre); border-radius: 4px; color: var(--ochre); background: color-mix(in srgb, var(--ochre) 8%, transparent); font-weight: 500; font-size: 0.92em; }
+
+/* The one motion moment: parcel boundaries draw in on load */
+.parcel-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s ease-out forwards; animation-delay: calc(var(--i) * 22ms); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .parcel-line { animation: none; stroke-dashoffset: 0; }
+  html { scroll-behavior: auto; }
+}
+main:focus { outline: none; }
