@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spatial Storyteller ePortfolio | Kedir Kemal</title>
+  <meta name="description" content="Turning Coordinates into Solutions – A journey of spatial storytelling and problem-solving." />
+  <!-- Load React, ReactDOM, and Babel from CDNs -->
+  <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- Three.js for WebGL animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Custom fonts (Space Mono for headers, Inter for body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    /* Global Dark Theme with Neon Accents */
+    body {
+      margin: 0;
+      background: #121212;
+      color: #e0e0e0;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: 'Space Mono', monospace; }
+    a { color: #1db954; text-decoration: none; }
+    .section { padding: 60px 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .btn {
+      padding: 10px 20px;
+      background: #1db954;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 20px;
+    }
+    /* Hero Section Styles */
+    #hero { position: relative; height: 100vh; overflow: hidden; }
+    #hero canvas { position: absolute; top: 0; left: 0; }
+    .hero-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 2;
+      padding: 0 20px;
+    }
+    .hero-overlay h1 { font-size: 3.5rem; margin-bottom: 20px; }
+    .hero-overlay p { font-size: 1.5rem; }
+    /* Split-screen for About Me */
+    .split {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .split > div {
+      flex: 1;
+      padding: 20px;
+    }
+    .video-loop { width: 100%; border-radius: 8px; }
+    /* Simple grid for Skills Showcase */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+    }
+    .skill-box {
+      background: #2a2a2a;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+    }
+    /* Placeholder styling for other interactive sections */
+    .placeholder {
+      background: #222;
+      padding: 40px;
+      text-align: center;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <!-- React Application Script -->
+  <script type="text/babel">
+    // HERO SECTION – "The World Through Data"
+    function HeroSection() {
+      const canvasRef = React.useRef(null);
+      
+      React.useEffect(() => {
+        const canvas = canvasRef.current;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        
+        // Create a rotating globe – here we use a textured sphere
+        const geometry = new THREE.SphereGeometry(2, 32, 32);
+        const texture = new THREE.TextureLoader().load('https://source.unsplash.com/800x800/?earth');
+        const material = new THREE.MeshBasicMaterial({ map: texture });
+        const globe = new THREE.Mesh(geometry, material);
+        scene.add(globe);
+        
+        camera.position.z = 5;
+        function animate() {
+          requestAnimationFrame(animate);
+          globe.rotation.y += 0.005;
+          renderer.render(scene, camera);
+        }
+        animate();
+        
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+      }, []);
+      
+      return (
+        <section id="hero">
+          <canvas ref={canvasRef}></canvas>
+          <div className="hero-overlay">
+            <h1>Turning Coordinates into Solutions</h1>
+            <p>The World Through Data</p>
+            <button className="btn" onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}>Explore My Work</button>
+          </div>
+        </section>
+      );
+    }
+
+    // ABOUT ME – "The Geospatial Architect"
+    function AboutMe() {
+      return (
+        <section id="about" className="section">
+          <div className="container split">
+            <div>
+              {/* Replace the video source with your own video loop */}
+              <video className="video-loop" autoPlay loop muted>
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div>
+              <h2>The Geospatial Architect</h2>
+              <p>With 12 years of experience transforming over 10M data points into policy-changing insights, I fuse precision, innovation, and impact in every project.</p>
+              <p><strong>Map Legend:</strong> Layer 1: Precision | Layer 2: Innovation | Layer 3: Impact</p>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // SKILLS SHOWCASE – "My Geospatial Toolbox"
+    function SkillsShowcase() {
+      const skills = [
+        { name: "ArcGIS Suite", level: "Advanced" },
+        { name: "Python (GeoPandas, Fiona)", level: "Advanced" },
+        { name: "SQL/SpatiaLite", level: "Intermediate" },
+        { name: "Remote Sensing Tools", level: "Advanced" },
+        { name: "Web GIS (Leaflet, Mapbox)", level: "Advanced" },
+        { name: "Machine Learning (GeoAI)", level: "Intermediate" },
+        { name: "LiDAR Processing", level: "Intermediate" },
+        { name: "Drone Mapping", level: "Intermediate" },
+        { name: "AR/VR for Spatial Visualization", level: "Beginner" }
+      ];
+      return (
+        <section id="skills" className="section" style={{ background: "#1e1e1e" }}>
+          <div className="container">
+            <h2>My Geospatial Toolbox</h2>
+            <div className="skills-grid">
+              {skills.map((skill, idx) => (
+                <div key={idx} className="skill-box">
+                  <h3>{skill.name}</h3>
+                  <p>{skill.level}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // PROJECTS – "Mapping Impact"
+    function Projects() {
+      const projects = [
+        { title: "Urban Flood Risk Analysis", description: "Reduced urban flood risk by 40% using time-lapse satellite imagery.", image: "https://source.unsplash.com/600x400/?flood" },
+        { title: "Wildfire Risk Mapping", description: "Mapped 500k acres of wildfire risk zones with Sentinel-2 data.", image: "https://source.unsplash.com/600x400/?wildfire" },
+        { title: "Interactive City Mapping", description: "Developed interactive maps enhancing urban planning strategies.", image: "https://source.unsplash.com/600x400/?city,night" }
+      ];
+      return (
+        <section id="projects" className="section">
+          <div className="container">
+            <h2>Mapping Impact</h2>
+            {projects.map((proj, idx) => (
+              <div key={idx} className="placeholder" style={{ marginBottom: '40px' }}>
+                <h3>{proj.title}</h3>
+                <p>{proj.description}</p>
+                <img src={proj.image} alt={proj.title} style={{ width: '100%', borderRadius: '8px' }} />
+                <div style={{ marginTop: '10px', background: '#333', padding: '10px', borderRadius: '4px' }}>
+                  <strong>Key Insight:</strong> Project outcome details here.
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    // CAREER TIMELINE – "The Geospatial Journey"
+    function Timeline() {
+      return (
+        <section id="timeline" className="section" style={{ background: "#1e1e1e" }}>
+          <div className="container">
+            <h2>The Geospatial Journey</h2>
+            <p>Interactive map-based timeline goes here (e.g., using TimelineJS + Leaflet) with milestones and data-rich callouts.</p>
+            <div className="placeholder">Timeline Placeholder</div>
+          </div>
+        </section>
+      );
+    }
+
+    // BLOG/THOUGHT LEADERSHIP – "Beyond the Map"
+    function Blog() {
+      return (
+        <section id="blog" className="section">
+          <div className="container">
+            <h2>Beyond the Map</h2>
+            <ul>
+              <li><a href="#">Why GeoAI Will Revolutionize Urban Planning</a></li>
+              <li><a href="#">Case Study: Tracking Deforestation in Real-Time</a></li>
+              <li><a href="#">Jupyter Notebook Tutorial: Spatial Analysis Techniques</a></li>
+            </ul>
+          </div>
+        </section>
+      );
+    }
+
+    // COLLABORATION HUB – "Let’s Geocode the Future"
+    function CollaborationHub() {
+      return (
+        <section id="collaboration" className="section" style={{ background: "#1e1e1e" }}>
+          <div className="container">
+            <h2>Let’s Geocode the Future</h2>
+            <p>Click on the map to reveal contact details and pitch your project.</p>
+            <div className="placeholder" style={{ height: '300px' }}>Contact Map Placeholder</div>
+            <form>
+              <div>
+                <label>Name:</label><br />
+                <input type="text" style={{ width: '100%', padding: '8px' }} required />
+              </div>
+              <div>
+                <label>Email:</label><br />
+                <input type="email" style={{ width: '100%', padding: '8px' }} required />
+              </div>
+              <div>
+                <label>Service Needed:</label><br />
+                <select style={{ width: '100%', padding: '8px' }}>
+                  <option>Spatial Analysis</option>
+                  <option>Cartography</option>
+                  <option>Drone Mapping</option>
+                </select>
+              </div>
+              <div>
+                <label>Message:</label><br />
+                <textarea style={{ width: '100%', padding: '8px' }} required></textarea>
+              </div>
+              <button type="submit" className="btn">Submit Pitch</button>
+            </form>
+            <div style={{ marginTop: '20px' }}>
+              <p>Client Testimonials: "Exceptional spatial insights that drive real impact!"</p>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // EASTER EGGS – "For the Geo-Curious"
+    function EasterEggs() {
+      return (
+        <section id="easter-eggs" className="section">
+          <div className="container">
+            <h2>For the Geo-Curious</h2>
+            <p>Discover interactive elements like our Data Detective Quiz or download a free GIS toolkit.</p>
+            <button className="btn">Take the Quiz</button>
+            <button className="btn" style={{ marginLeft: '10px' }}>Download Toolkit</button>
+          </div>
+        </section>
+      );
+    }
+
+    // FOOTER – Final Touch
+    function Footer() {
+      return (
+        <footer className="section">
+          <div className="container">
+            <p>Every pixel has a story – let’s map yours.</p>
+          </div>
+        </footer>
+      );
+    }
+
+    // MAIN APP COMPONENT
+    function App() {
+      return (
+        <div>
+          <HeroSection />
+          <AboutMe />
+          <SkillsShowcase />
+          <Projects />
+          <Timeline />
+          <Blog />
+          <CollaborationHub />
+          <EasterEggs />
+          <Footer />
+        </div>
+      );
+    }
+    
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>
