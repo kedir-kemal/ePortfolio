@@ -24,6 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       - name: Set base path and site URL from the repository name
         run: |
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"

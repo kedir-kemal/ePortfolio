@@ -1,9 +1,9 @@
 import { fieldBoundary } from './field-boundary-ethiopia'
-import { placeholder1 } from './placeholder-1'
-import { placeholder2 } from './placeholder-2'
-import { placeholder3 } from './placeholder-3'
+import { mapEthiopia } from './map-ethiopia'
+import { guder } from './guder-soil-erosion'
+import { easternNile } from './eastern-nile-webgis'
+import { demResolution } from './dem-resolution'
 import type { Project } from './types'
 
-// To add a project: create a file in this folder exporting a Project, then add it to this list.
-export const projects: Project[] = [fieldBoundary, placeholder1, placeholder2, placeholder3]
+export const projects: Project[] = [fieldBoundary, mapEthiopia, guder, easternNile, demResolution]
 export type { Project }

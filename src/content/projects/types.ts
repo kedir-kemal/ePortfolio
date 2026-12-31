@@ -1,4 +1,4 @@
-export type ProjectStatus = 'In progress' | 'Planned' | 'Placeholder'
+export type ProjectStatus = 'In progress' | 'In development' | 'Published' | 'Professional work' | 'Completed' | 'Planned' | 'Placeholder'
 export type Project = {
   slug: string
   title: string
@@ -7,6 +7,9 @@ export type Project = {
   tags: string[]
   seed: number
   split?: boolean
+  visual?: 'fields' | 'data' | 'erosion' | 'webgis' | 'terrain'
+  demo?: 'iou' | 'rusle'
+  examples?: { title: string; code: string }[]
   overview?: string
   problem?: string
   objectives?: string[]

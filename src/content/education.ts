@@ -1,12 +1,9 @@
-import { PH } from './placeholder'
-
 export const education = [
   {
     degree: 'MSc Geospatial Technologies',
-    school: 'University of Münster, Germany (Erasmus programme)',
+    school: 'Erasmus Mundus programme in Geospatial Technologies — University of Münster, Germany; Universitat Jaume I, Spain',
     period: '2025 to 2027',
     notes: ['Currently writing the MSc thesis (see Research).'],
-    coursework: PH('coursework list not provided'),
   },
   {
     degree: 'MSc Remote Sensing and Geoinformatics',

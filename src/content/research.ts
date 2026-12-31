@@ -1,5 +1,3 @@
-import { PH } from './placeholder'
-
 export const research = {
   interests: [
     'GeoAI for agriculture',
@@ -9,11 +7,10 @@ export const research = {
     'Model transferability across regions and farming systems',
   ],
   thesis: {
-    title: 'Transferability of Pretrained Agricultural Field Boundary Segmentation Models to Smallholder Farming Systems',
+    title: 'Transferability of Pre-trained Agricultural Field Boundary Delineation Models to Smallholder Farming Systems',
     summary:
-      'The thesis investigates how pretrained segmentation models transfer to Ethiopian smallholder landscapes, evaluates their zero-shot performance, and assesses what fine-tuning with locally curated reference data improves.',
-    stage: PH('current thesis stage (for example data preparation, fine-tuning running, writing)'),
-    supervisor: PH('supervisor name, if you want it shown'),
+      'The thesis investigates the transferability of Delineate Anything v2 to Ethiopian smallholder landscapes using WorldView imagery, examining zero-shot performance, input-scale sensitivity and fine-tuning with local reference labels.',
+    stage: 'Analysing experimental results and writing the thesis',
     projectSlug: 'field-boundary-ethiopia',
   },
   publications: [

@@ -1,15 +1,15 @@
-// verified: true means the owner confirmed it. Unverified skills are hidden on the site unless the "show unverified" toggle is used.
+// Only skills supported by the owner's existing experience, research and public code are shown.
 export type Skill = { name: string; verified: boolean }
 export const skillGroups: { title: string; skills: Skill[] }[] = [
   {
     title: 'Programming and data',
     skills: [
       { name: 'Python', verified: true },
-      { name: 'SQL', verified: false },
+      { name: 'SQL', verified: true },
       { name: 'NumPy', verified: false },
       { name: 'Pandas', verified: false },
       { name: 'Matplotlib', verified: false },
-      { name: 'R (introductory)', verified: false },
+      { name: 'R', verified: true },
     ],
   },
   {
@@ -25,24 +25,24 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
     title: 'GeoAI and machine learning',
     skills: [
       { name: 'GeoAI', verified: true },
-      { name: 'PyTorch', verified: false },
+      { name: 'PyTorch', verified: true },
     ],
   },
   {
     title: 'Geospatial libraries',
     skills: [
-      { name: 'GDAL', verified: false },
-      { name: 'Rasterio', verified: false },
-      { name: 'GeoPandas', verified: false },
-      { name: 'Shapely', verified: false },
+      { name: 'GDAL', verified: true },
+      { name: 'Rasterio', verified: true },
+      { name: 'GeoPandas', verified: true },
+      { name: 'Shapely', verified: true },
     ],
   },
   {
     title: 'Web GIS and databases',
     skills: [
-      { name: 'PostgreSQL / PostGIS', verified: false },
-      { name: 'GeoServer', verified: false },
-      { name: 'MapStore', verified: false },
+      { name: 'PostgreSQL / PostGIS', verified: true },
+      { name: 'GeoServer', verified: true },
+      { name: 'MapStore', verified: true },
       { name: 'Leaflet', verified: false },
       { name: 'JavaScript, HTML, CSS', verified: false },
     ],
@@ -50,9 +50,9 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
   {
     title: 'Tools and environments',
     skills: [
-      { name: 'Git and GitHub', verified: false },
-      { name: 'Linux', verified: false },
-      { name: 'HPC environments', verified: false },
+      { name: 'Git and GitHub', verified: true },
+      { name: 'Linux', verified: true },
+      { name: 'HPC environments', verified: true },
     ],
   },
 ]

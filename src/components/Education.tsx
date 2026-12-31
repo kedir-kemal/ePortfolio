@@ -1,6 +1,5 @@
 import { education, experience } from '../content/education'
 import Section from './Section'
-import Txt from './Txt'
 
 export default function Education() {
   return (
@@ -13,7 +12,6 @@ export default function Education() {
               <h3 className="text-2xl font-bold">{e.degree}</h3>
               <p className="text-muted">{e.school}</p>
               <ul className="mt-2 max-w-[70ch] list-disc space-y-1 pl-5">{e.notes.map((n) => <li key={n}>{n}</li>)}</ul>
-              {'coursework' in e && <p className="mt-2">Coursework: <Txt v={e.coursework} /></p>}
             </div>
           </li>
         ))}

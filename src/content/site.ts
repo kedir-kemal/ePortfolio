@@ -4,7 +4,7 @@ export const site = {
   name: 'Kedir Kemal Hajisheko',
   role: 'Geospatial Technologies | GeoAI | Remote Sensing',
   intro:
-    'I am an MSc student in Geospatial Technologies at the University of Münster. My thesis asks how well pretrained agricultural field boundary models work on smallholder farmland in Ethiopia, and what local reference data adds.',
+    'I am a geospatial professional and Erasmus Mundus MSc student at the University of Münster, working across GeoAI, Earth observation and WebGIS. I develop spatial data workflows, interactive mapping applications and machine-learning approaches to agricultural and environmental challenges.',
   email: 'kedir.hajisheko@gmail.com',
   github: 'https://github.com/kedir-kemal',
   linkedin: 'https://www.linkedin.com/in/kedir-kemal-hajisheko/',
