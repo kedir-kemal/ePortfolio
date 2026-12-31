@@ -17,4 +17,6 @@ export const easternNile: Project = {
     'Customise MapStore front-end components and contribute to project reports.',
   ],
   technologies: ['PostgreSQL', 'PostGIS', 'GeoServer', 'MapStore', 'WebGIS'],
+  liveDemo: 'https://enwrmt.nilebasin.org/',
+  liveDemoLabel: 'Explore the EN-WRMT platform',
 }

@@ -1,4 +1,4 @@
-export type ProjectStatus = 'In progress' | 'In development' | 'Published' | 'Professional work' | 'Completed' | 'Planned' | 'Placeholder'
+export type ProjectStatus = 'In progress' | 'In development' | 'Published' | 'Professional work' | 'Research project' | 'Completed' | 'Planned' | 'Placeholder'
 export type Project = {
   slug: string
   title: string
