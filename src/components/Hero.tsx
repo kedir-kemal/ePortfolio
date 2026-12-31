@@ -33,7 +33,7 @@ export default function Hero() {
             {cv === 'yes' ? (
               <a href={CV_URL} download className={btnGhost}><Download size={18} aria-hidden /> Download My CV</a>
             ) : (
-              <span className={btnOff} aria-disabled="true">{cv === 'checking' ? 'Checking CV' : 'CV not added'}</span>
+              <a href="#/" className={btnGhost} onClick={(e) => { e.preventDefault(); go('contact') }}>Contact me</a>
             )}
           </div>
           <div className="mt-6 flex gap-3">

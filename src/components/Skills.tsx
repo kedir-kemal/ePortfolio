@@ -1,14 +1,12 @@
-import { useState } from 'react'
 import { skillGroups } from '../content/skills'
 import Section from './Section'
 
 export default function Skills() {
-  const [showAll, setShowAll] = useState(false)
   const groups = skillGroups
-    .map((g) => ({ ...g, skills: g.skills.filter((s) => showAll || s.verified) }))
+    .map((g) => ({ ...g, skills: g.skills.filter((s) => s.verified) }))
     .filter((g) => g.skills.length)
   return (
-    <Section id="skills" title="Technical skills" lead="Grouped by area. Only skills I have confirmed are shown.">
+    <Section id="skills" title="Technical skills">
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {groups.map((g) => (
           <div key={g.title} className="rounded-xl border border-line bg-surface p-6">
@@ -23,9 +21,6 @@ export default function Skills() {
           </div>
         ))}
       </div>
-      <button type="button" aria-pressed={showAll} onClick={() => setShowAll(!showAll)} className="mt-6 rounded-lg border border-line px-4 py-2 text-muted hover:border-accent">
-        {showAll ? 'Hide unverified skills' : 'Show unverified skills (owner review)'}
-      </button>
     </Section>
   )
 }

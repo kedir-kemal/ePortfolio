@@ -5,6 +5,7 @@ import { projects } from '../content/projects'
 import { statusClass } from '../components/Projects'
 import Thumb from '../components/Thumb'
 import Txt from '../components/Txt'
+import ProjectDemo from '../components/ProjectDemo'
 import NotFound from './NotFound'
 
 const Block = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -18,7 +19,7 @@ const List = ({ items }: { items: string[] }) => (
 )
 const Linkish = ({ href, label }: { href?: string; label: string }) =>
   href ? <a className="font-medium text-accent underline" href={href} target="_blank" rel="noopener noreferrer">{label}</a>
-       : <span className="text-muted" aria-disabled="true">{label}: not added</span>
+       : null
 
 export default function ProjectDetail() {
   const { slug } = useParams()
@@ -52,10 +53,16 @@ export default function ProjectDetail() {
           {p.results.note && <p className="text-muted">{p.results.note}</p>}
         </Block>
       )}
-      <Block title="Links">
-        <p><Linkish href={p.github} label="GitHub repository" /></p>
-        <p><Linkish href={p.docs} label="Documentation" /></p>
-      </Block>
+      {p.examples?.length ? (
+        <Block title="Example workflows">
+          {p.examples.map(e => <div key={e.title}><h3 className="mt-6 font-bold">{e.title}</h3><pre className="mt-2 overflow-x-auto rounded-lg border border-line bg-tint p-4 text-sm"><code>{e.code}</code></pre></div>)}
+        </Block>
+      ) : null}
+      {p.demo && <section className="mt-10"><h2 className="text-3xl font-bold">Try it</h2><ProjectDemo kind={p.demo} /></section>}
+      {(p.github || p.docs) && <Block title="Links">
+        {p.github && <p><Linkish href={p.github} label="GitHub repository" /></p>}
+        {p.docs && <p><Linkish href={p.docs} label={p.status === 'Published' ? 'Read the published article' : 'Documentation'} /></p>}
+      </Block>}
     </main>
   )
 }
