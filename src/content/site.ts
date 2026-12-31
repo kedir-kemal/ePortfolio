@@ -1,5 +1,3 @@
-import { PH } from './placeholder'
-
 export const site = {
   name: 'Kedir Kemal Hajisheko',
   role: 'Geospatial Technologies | GeoAI | Remote Sensing',
@@ -11,8 +9,7 @@ export const site = {
   repo: 'https://github.com/kedir-kemal/ePortfolio',
   formspreeId: import.meta.env.VITE_FORMSPREE_ID as string | undefined,
   // Set to an image path in /public (for example 'photo.jpg') to show a profile photo.
-  photo: undefined as string | undefined,
-  photoNote: PH('profile photo not added'),
+  photo: 'profile.webp' as string | undefined,
   nav: [
     { id: 'about', label: 'About' },
     { id: 'education', label: 'Education' },

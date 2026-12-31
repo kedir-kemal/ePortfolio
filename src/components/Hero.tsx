@@ -19,7 +19,7 @@ export default function Hero() {
       <div className="grid gap-10 rounded-2xl border border-line bg-surface p-6 md:p-10 lg:grid-cols-[260px_1fr] xl:grid-cols-[260px_1fr_330px]">
         <div className="mx-auto w-full max-w-[260px] lg:mx-0">
           {site.photo ? (
-            <img src={`${import.meta.env.BASE_URL}${site.photo}`} alt={`Portrait of ${site.name}`} className="aspect-square w-full rounded-xl object-cover" />
+            <img src={`${import.meta.env.BASE_URL}${site.photo}`} alt={`Portrait of ${site.name}`} className="aspect-[4/5] w-full rounded-xl border border-line object-cover object-[50%_72%]" />
           ) : (
             <GeoVisual seed={21} className="aspect-square w-full overflow-hidden rounded-xl border border-line" />
           )}
