@@ -8,6 +8,7 @@ export type Project = {
   seed: number
   split?: boolean
   visual?: 'fields' | 'data' | 'erosion' | 'webgis' | 'terrain'
+  thumbnail?: { src: string; alt: string; kind: 'project-image' | 'ai-illustration'; credit: string; source?: string }
   demo?: 'iou' | 'rusle'
   examples?: { title: string; code: string }[]
   overview?: string
@@ -20,4 +21,5 @@ export type Project = {
   results?: { status: 'Pending' | 'Complete'; note?: string }
   github?: string
   docs?: string
+  liveDemo?: string
 }

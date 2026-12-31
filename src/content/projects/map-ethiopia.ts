@@ -8,6 +8,7 @@ export const mapEthiopia: Project = {
   tags: ['R', 'GIS', 'Open source'],
   seed: 18,
   visual: 'data',
+  thumbnail: { src: 'projects/map-ethiopia.jpg', alt: 'Map of Ethiopian administrative regions plotted from the mapEthiopia repository GeoPackage', kind: 'project-image', credit: 'Map rendered from the mapEthiopia repository, ethiopia_regions.gpkg (2025-01-01 vintage). Hatched areas are marked contested in the source dataset.', source: 'https://github.com/kedir-kemal/mapEthiopia/blob/main/vignettes/ethiopia_regions.gpkg' },
   overview: 'I develop mapEthiopia to make Ethiopian geospatial data easier to discover, access and use in reproducible R workflows. The package provides getter functions for vector, raster and tabular data, with dynamic retrieval for larger external datasets.',
   problem: 'Spatial datasets are often distributed across different sources and formats. Repeated download and preparation steps make it harder to reproduce spatial analyses.',
   methodology: [

@@ -45,7 +45,7 @@ The public site hides unavailable project links, empty research-output sections 
 1. Copy an existing project file to a new file and fill in the fields. Sections on the project page only render when they have content.
 2. Import it in `src/content/projects/index.ts` and add it to the `projects` array.
 3. Use `results: { status: 'Pending' }` for ongoing research. Only publish verified results when approved for release.
-4. Provide project images only if you own them or have publication permission; the existing illustrations and flow diagrams do not represent empirical outputs. The interactive IoU and RUSLE examples use illustrative inputs.
+4. Set `thumbnail` with an image in `public/projects/`, a descriptive alt string, visual kind and credit/source. Provide images only if you own them or have publication permission; the project image credits distinguish actual project outputs from AI-generated conceptual illustrations. The interactive IoU and RUSLE examples use illustrative inputs.
 
 ## Replacing the CV
 

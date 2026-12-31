@@ -8,6 +8,7 @@ export const fieldBoundary: Project = {
   tags: ['GeoAI', 'Remote sensing', 'Deep learning'],
   seed: 11,
   visual: 'fields',
+  thumbnail: { src: 'projects/field-boundary.webp', alt: 'Illustrative satellite-style view of fragmented agricultural parcels with boundary overlays', kind: 'ai-illustration', credit: 'AI-generated illustration of field delineation; not actual WorldView data or model output.' },
   demo: 'iou',
   overview: 'My current MSc thesis investigates whether a pretrained agricultural field-boundary delineation model can generalise to Ethiopian smallholder landscapes and whether fine-tuning with local reference data improves its performance.',
   problem: 'Small, irregular and fragmented agricultural parcels make automated delineation challenging. Models trained in other agricultural contexts may not generalise reliably to these landscapes.',

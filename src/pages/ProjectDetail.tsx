@@ -28,7 +28,7 @@ export default function ProjectDetail() {
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-4xl px-5 py-12">
       <Link to="/" state={{ scroll: 'projects' }} className="inline-flex items-center gap-2 text-accent"><ArrowLeft size={18} aria-hidden /> All projects</Link>
-      <div className="mt-6 overflow-hidden rounded-xl border border-line"><Thumb p={p} /></div>
+      <div className="mt-6 overflow-hidden rounded-xl border border-line"><Thumb p={p} large /></div>
       <span className={`mt-6 inline-block rounded-full px-3 py-0.5 text-sm ${statusClass(p.status)}`}>{p.status}</span>
       <h1 className="mt-3 text-4xl font-bold md:text-5xl"><Txt v={p.title} /></h1>
       {p.overview && <Block title="Overview"><p><Txt v={p.overview} /></p></Block>}
@@ -59,8 +59,9 @@ export default function ProjectDetail() {
         </Block>
       ) : null}
       {p.demo && <section className="mt-10"><h2 className="text-3xl font-bold">Try it</h2><ProjectDemo kind={p.demo} /></section>}
-      {(p.github || p.docs) && <Block title="Links">
+      {(p.github || p.docs || p.liveDemo) && <Block title="Links">
         {p.github && <p><Linkish href={p.github} label="GitHub repository" /></p>}
+        {p.liveDemo && <p><Linkish href={p.liveDemo} label="Explore the live StoryMap" /></p>}
         {p.docs && <p><Linkish href={p.docs} label={p.status === 'Published' ? 'Read the published article' : 'Documentation'} /></p>}
       </Block>}
     </main>
