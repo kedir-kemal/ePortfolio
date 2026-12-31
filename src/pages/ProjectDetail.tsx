@@ -31,6 +31,7 @@ export default function ProjectDetail() {
       <div className="mt-6 overflow-hidden rounded-xl border border-line"><Thumb p={p} large /></div>
       <span className={`mt-6 inline-block rounded-full px-3 py-0.5 text-sm ${statusClass(p.status)}`}>{p.status}</span>
       <h1 className="mt-3 text-4xl font-bold md:text-5xl"><Txt v={p.title} /></h1>
+      {p.liveDemo && p.liveDemoLabel && <div className="mt-5"><a href={p.liveDemo} className="inline-flex rounded-lg bg-accent px-5 py-3 font-semibold text-accent-ink no-underline" target="_blank" rel="noopener noreferrer">{p.liveDemoLabel} →</a></div>}
       {p.overview && <Block title="Overview"><p><Txt v={p.overview} /></p></Block>}
       {p.problem && <Block title="Problem"><p><Txt v={p.problem} /></p></Block>}
       {p.objectives?.length ? <Block title="Objectives"><List items={p.objectives} /></Block> : null}
@@ -70,8 +71,8 @@ export default function ProjectDetail() {
       ) : null}
       {p.demo && <section className="mt-10"><h2 className="text-3xl font-bold">Try it</h2><ProjectDemo kind={p.demo} /></section>}
       {(p.github || p.docs || p.liveDemo) && <Block title="Links">
-        {p.github && <p><Linkish href={p.github} label="GitHub repository" /></p>}
-        {p.liveDemo && <p><Linkish href={p.liveDemo} label="Explore the live StoryMap" /></p>}
+        {p.github && <p><Linkish href={p.github} label={p.slug === "agrowatch" ? "GitHub source files" : "GitHub repository"} /></p>}
+        {p.liveDemo && <p><Linkish href={p.liveDemo} label={p.liveDemoLabel ?? "Explore the live StoryMap"} /></p>}
         {p.docs && <p><Linkish href={p.docs} label={p.status === 'Published' ? 'Read the published article' : 'Documentation'} /></p>}
       </Block>}
     </main>

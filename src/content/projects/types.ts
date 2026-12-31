@@ -22,4 +22,5 @@ export type Project = {
   github?: string
   docs?: string
   liveDemo?: string
+  liveDemoLabel?: string
 }
