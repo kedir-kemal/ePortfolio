@@ -37,22 +37,32 @@ export default function ProjectDetail() {
       {p.methodology?.length ? <Block title="Methodology"><List items={p.methodology} /></Block> : null}
       {p.technologies?.length ? <Block title="Technologies"><List items={p.technologies} /></Block> : null}
       {p.dataSources?.length ? <Block title="Data sources"><List items={p.dataSources} /></Block> : null}
-      {p.figures?.length ? (
-        <Block title="Figures and maps">
-          {p.figures.map((f) => (
-            <figure key={f.caption}>
-              {f.src && <img src={`${import.meta.env.BASE_URL}${f.src}`} alt={f.caption} className="rounded-lg border border-line" />}
-              <figcaption className="text-muted">{f.caption}</figcaption>
-            </figure>
-          ))}
-        </Block>
-      ) : null}
       {p.results && (
         <Block title="Results">
-          <p><span className={`rounded-full px-3 py-0.5 text-base ${p.results.status === 'Pending' ? 'bg-tint' : 'bg-accent text-accent-ink'}`}>{p.results.status}</span></p>
+          <p><span className={`rounded-full px-3 py-0.5 text-base ${p.results.status === 'Complete' ? 'bg-accent text-accent-ink' : 'bg-tint'}`}>{p.results.status}</span></p>
           {p.results.note && <p className="text-muted">{p.results.note}</p>}
+          {p.results.highlights?.length ? <List items={p.results.highlights} /> : null}
+          {p.results.limitations?.length ? (
+            <div className="mt-4 rounded-lg border border-line bg-tint p-4">
+              <h3 className="font-bold">Interpretation and limitations</h3>
+              <List items={p.results.limitations} />
+            </div>
+          ) : null}
         </Block>
       )}
+      {p.figures?.length ? (
+        <section className="mt-10">
+          <h2 className="text-3xl font-bold">Research figures</h2>
+          <div className="mt-4 space-y-6">
+            {p.figures.map((f) => (
+              <figure key={f.caption} className="overflow-hidden rounded-lg border border-line bg-surface">
+                {f.src && <a href={`${import.meta.env.BASE_URL}${f.src}`} target="_blank" rel="noopener noreferrer"><img src={`${import.meta.env.BASE_URL}${f.src}`} alt={f.caption} className="block h-auto w-full bg-white" loading="lazy" decoding="async" /></a>}
+                <figcaption className="border-t border-line p-4 text-sm text-muted">{f.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
       {p.examples?.length ? (
         <Block title="Example workflows">
           {p.examples.map(e => <div key={e.title}><h3 className="mt-6 font-bold">{e.title}</h3><pre className="mt-2 overflow-x-auto rounded-lg border border-line bg-tint p-4 text-sm"><code>{e.code}</code></pre></div>)}

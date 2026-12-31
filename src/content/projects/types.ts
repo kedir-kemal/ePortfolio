@@ -18,7 +18,7 @@ export type Project = {
   technologies?: string[]
   dataSources?: string[]
   figures?: { caption: string; src?: string }[]
-  results?: { status: 'Pending' | 'Complete'; note?: string }
+  results?: { status: 'Pending' | 'Preliminary' | 'Complete'; note?: string; highlights?: string[]; limitations?: string[] }
   github?: string
   docs?: string
   liveDemo?: string
