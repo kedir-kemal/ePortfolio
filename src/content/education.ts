@@ -6,14 +6,6 @@ export const education = [
     notes: ['Currently writing the MSc thesis (see Research).'],
   },
   {
-    degree: 'MSc Remote Sensing and Geoinformatics',
-    school: 'Addis Ababa University, School of Earth Sciences, Ethiopia',
-    period: 'December 2023 to June 2025',
-    notes: [
-      'Thesis: Impact of DEM spatial resolution on LS-factor calculation and its implication on soil erosion estimation, Andit Tid, Maybar and Hundelafto watersheds, Ethiopia.',
-    ],
-  },
-  {
     degree: 'BSc Geographic Information Science',
     school: 'Hawassa University, Wondo Genet College of Forestry and Natural Resources, Ethiopia',
     period: '2017 to 2020',
