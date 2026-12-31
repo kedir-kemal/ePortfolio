@@ -1,6 +1,6 @@
-import { Download } from 'lucide-react'
+import { Download, ExternalLink } from 'lucide-react'
 import { CV_URL, useCv } from '../lib/cv'
-import { btnGhost } from './Hero'
+import { btnGhost, btnPrimary } from './Hero'
 import Section from './Section'
 import { site } from '../content/site'
 
@@ -10,11 +10,9 @@ export default function CvSection() {
     <Section id="cv" title="CV">
       {cv === 'checking' && <p className="text-muted">Loading CV availability.</p>}
       {cv === 'yes' && (
-        <div>
-          <a href={CV_URL} download className={btnGhost}><Download size={18} aria-hidden /> Download My CV (PDF)</a>
-          <object data={CV_URL} type="application/pdf" aria-label="CV preview" className="mt-6 hidden h-[720px] w-full rounded-xl border border-line md:block">
-            <p>The preview is not available in this browser. Use the download button.</p>
-          </object>
+        <div className="flex flex-wrap gap-3">
+          <a href={CV_URL} target="_blank" rel="noopener noreferrer" className={btnPrimary}><ExternalLink size={18} aria-hidden /> View CV</a>
+          <a href={CV_URL} download="Kedir_Kemal_Hajisheko_CV.pdf" className={btnGhost}><Download size={18} aria-hidden /> Download CV (PDF)</a>
         </div>
       )}
       {cv === 'no' && (

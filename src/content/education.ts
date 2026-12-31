@@ -1,15 +1,13 @@
 export const education = [
   {
-    degree: 'MSc Geospatial Technologies',
-    school: 'Erasmus Mundus programme in Geospatial Technologies — University of Münster, Germany; Universitat Jaume I, Spain',
-    period: '2025 to 2027',
-    notes: ['Currently writing the MSc thesis (see Research).'],
+    degree: 'Erasmus Mundus MSc in Geospatial Technologies',
+    school: 'University of Münster, Germany · Universitat Jaume I, Spain',
+    period: '2025–2027 (expected)',
   },
   {
-    degree: 'BSc Geographic Information Science',
-    school: 'Hawassa University, Wondo Genet College of Forestry and Natural Resources, Ethiopia',
-    period: '2017 to 2020',
-    notes: ['Undergraduate project: a web mapping application of forest cover change history in the Wondo Genet subwatershed.'],
+    degree: 'BSc in Geographic Information Science',
+    school: 'Hawassa University, Ethiopia',
+    period: '2017–2020',
   },
 ]
 

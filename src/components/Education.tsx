@@ -3,7 +3,7 @@ import Section from './Section'
 
 export default function Education() {
   return (
-    <Section id="education" title="Education" lead="Degrees and the roles I held before the MSc in Münster.">
+    <Section id="education" title="Education">
       <ol className="space-y-8">
         {education.map((e) => (
           <li key={e.degree} className="grid gap-1 border-l-[3px] border-accent pl-5 md:grid-cols-[200px_1fr] md:gap-8 md:border-l-0 md:pl-0">
@@ -11,7 +11,6 @@ export default function Education() {
             <div>
               <h3 className="text-2xl font-bold">{e.degree}</h3>
               <p className="text-muted">{e.school}</p>
-              <ul className="mt-2 max-w-[70ch] list-disc space-y-1 pl-5">{e.notes.map((n) => <li key={n}>{n}</li>)}</ul>
             </div>
           </li>
         ))}

@@ -31,7 +31,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#/" className={btnPrimary} onClick={(e) => { e.preventDefault(); go('projects') }}>Explore My Projects</a>
             {cv === 'yes' ? (
-              <a href={CV_URL} download className={btnGhost}><Download size={18} aria-hidden /> Download My CV</a>
+              <a href={CV_URL} download="Kedir_Kemal_Hajisheko_CV.pdf" className={btnGhost}><Download size={18} aria-hidden /> Download My CV</a>
             ) : (
               <a href="#/" className={btnGhost} onClick={(e) => { e.preventDefault(); go('contact') }}>Contact me</a>
             )}
@@ -43,7 +43,7 @@ export default function Hero() {
         </div>
         <aside className="rounded-xl bg-tint p-6 lg:col-span-2 xl:col-span-1" aria-label="Summary">
           <h2 className="text-2xl font-bold">Education</h2>
-          <p className="mt-2">MSc Geospatial Technologies, University of Münster <span className="text-muted">(2025 to 2027)</span></p>
+          <p className="mt-2">MSc Geospatial Technologies, University of Münster <span className="text-muted">(2025–2027, expected)</span></p>
           <h2 className="mt-6 text-2xl font-bold">Research interests</h2>
           <ul className="mt-2 space-y-1">
             {research.interests.map((i) => <li key={i}>{i}</li>)}
