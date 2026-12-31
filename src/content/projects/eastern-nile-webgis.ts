@@ -8,7 +8,7 @@ export const easternNile: Project = {
   tags: ['WebGIS', 'GIS', 'Databases'],
   seed: 39,
   visual: 'webgis',
-  thumbnail: { src: 'projects/eastern-nile.webp', alt: 'Illustrative aerial river basin view with a hydrological network overlay', kind: 'ai-illustration', credit: 'AI-generated conceptual river-basin image; not an original project map or employer screenshot.' },
+  thumbnail: { src: 'projects/entro-platform.webp', alt: 'Screenshot of the EN-WRMT WebGIS showing Eastern Nile river networks, flow stations and rainfall stations over satellite imagery', kind: 'project-image', credit: 'Original screenshot supplied by Kedir Kemal from the Eastern Nile Water Resources Models and Tools team consultancy project (Nile Basin Initiative / ENTRO).', source: 'https://enwrmt.nilebasin.org/' },
   overview: 'As a WebGIS developer at Hydronova, I contributed to the Eastern Nile Water Resources Models and Tools consultancy project between June 2024 and June 2025.',
   problem: 'Hydrological and environmental data need to be organised, published and presented through accessible web mapping interfaces.',
   methodology: [

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Münster walking accessibility explorer: a reproducible OpenStreetMap network analysis of food shops, pharmacies and bus stops.">
+  <title>Münster Urban Accessibility Atlas | Kedir Kemal Hajisheko</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./" aria-label="Münster Urban Accessibility Atlas"><span class="brandMark">MS</span><span>Urban<br><b>Accessibility Atlas</b></span></a><nav><a href="#explorer">Explorer</a><a href="#method">Methodology</a><a href="https://kedir-kemal.github.io/ePortfolio/#/projects/munster-atlas">Portfolio</a></nav></header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> Münster, Germany · Network analysis</div>
+      <h1>How close is<br>everyday life?</h1>
+      <p class="lead">Explore walking access to food shops, pharmacies and bus stops across a defined central Münster study area. Compare actual mapped street connectivity with straight-line proximity.</p>
+      <div class="heroMeta"><span><strong id="studySize">56 km²</strong> study area</span><span><strong>250 m</strong> grid</span><span><strong id="snapDate">Loading…</strong> OSM snapshot</span></div>
+    </section>
+    <section id="explorer" class="explorer">
+      <div class="sectionHead"><div><h2>Accessibility explorer</h2><p>Change your destination, walking speed and time budget to explore the results.</p></div><button id="export" class="secondary" disabled>Download grid CSV <span aria-hidden="true">↓</span></button></div>
+      <div id="error" class="notice" hidden role="alert"></div>
+      <div class="controls">
+        <label>Destination<select id="category"><option value="3">All three services</option><option value="0">Food shops</option><option value="1">Pharmacies</option><option value="2">Bus stops</option></select></label>
+        <label>Map layer<select id="mode"><option value="network">Walking network</option><option value="straight">Straight-line</option><option value="gap">Access gap</option></select></label>
+        <label>Walking speed<select id="speed"><option value="3">3.0 km/h</option><option value="4">4.0 km/h</option><option value="4.8" selected>4.8 km/h</option><option value="5">5.0 km/h</option></select></label>
+        <label>Time budget <strong id="budgetVal">15 min</strong><input id="budget" type="range" min="5" max="15" step="1" value="15"></label>
+      </div>
+      <div class="metrics" aria-live="polite">
+        <article class="metric"><div>Walking-network access</div><strong id="netPct">—</strong><small id="netCount">Eligible grid centers</small></article>
+        <article class="metric"><div>Straight-line access</div><strong id="straightPct">—</strong><small id="straightCount">Same destinations and time budget</small></article>
+        <article class="metric"><div>Optimism gap</div><strong id="gapPct">—</strong><small id="gapCount">Straight-line share minus network share</small></article>
+      </div>
+      <div class="workspace">
+        <article class="mapPanel">
+          <div class="panelHead"><div><h3 id="mapTitle">Walking network · All three services</h3><p id="mapSub">Modelled minutes at 4.8 km/h</p></div><div class="mapButtons"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="resetMap" title="Reset map" aria-label="Reset map">↺</button></div></div>
+          <div class="mapFrame"><canvas id="map" width="1120" height="980" tabindex="0" role="img" aria-label="Map of modelled walking access across 250 metre grid cells in central Münster. Select a grid cell with the map or the cell ID control."></canvas><div class="north" aria-hidden="true">N ↑</div><div id="scale" class="scale" aria-hidden="true">1 km</div><span class="mapAttribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL</span></div>
+          <div class="mapFooter"><div class="legend" id="legend"></div><label class="toggle"><input id="showPois" type="checkbox" checked> Show selected destinations</label></div>
+          <div id="poiLegend" class="poiLegend"></div><p class="hint">Click a cell to inspect it. Drag to pan after zooming, or use the buttons. Blank cells were excluded by the network-snap rule.</p>
+        </article>
+        <aside class="side">
+          <article class="panel"><div class="panelHead"><div><h3>Proximity vs connectivity</h3><p id="comparisonSub">15-minute coverage by service</p></div></div><div id="comparison" class="comparison"></div><div class="chartLegend"><span><i class="swatch straight"></i> Straight-line</span><span><i class="swatch network"></i> Walking network</span></div></article>
+          <article class="panel detail"><div class="panelHead"><div><h3>Inspect a grid cell</h3><p>Modelled distances, not live routes</p></div><span id="cellBadge" class="cellBadge">—</span></div><form id="cellForm"><label for="cellId">Cell ID</label><div class="cellInput"><input id="cellId" type="number" step="1" min="1" max="896" required><button type="submit" class="secondary">Locate</button></div></form><p id="cellCoord" class="cellCoord"></p><div id="cellDetails"></div><p id="cellNote" class="hint"></p></article>
+        </aside>
+      </div>
+    </section>
+    <section class="interpretation"><h2>What the comparison means</h2><div class="insights"><article><h3>Network connectivity matters</h3><p id="interpretationGap">Straight-line distance is a lower bound. Mapped walking routes reflect detours through connected paths and street segments.</p></article><article><h3>Coverage is a location measure</h3><p id="sampleText">Each eligible 250 m grid center counts equally. This is not a measure of how many residents have access.</p></article><article><h3>All three is not a single trip</h3><p>“All three services” means the nearest location of each category can be reached separately within the time budget. It is not a multi-stop itinerary.</p></article></div></section>
+    <section id="method" class="method">
+      <h2>Data and method</h2>
+      <div class="methodGrid"><article><h3>Inputs and study scope</h3><p>OpenStreetMap data distributed through <a href="https://download.bbbike.org/osm/bbbike/Muenster/" target="_blank" rel="noopener">BBBike Münster</a>. The rectangular 8 × 7 km study area uses a 2.5 km network buffer. Food shops are mapped supermarkets and convenience stores, pharmacies are mapped amenities, and bus stops are mapped stop points, not stations, routes or frequency.</p><p id="dataStats"></p></article><article><h3>Network modelling</h3><p>Documented pedestrian-relevant highway types were filtered using way- and node-level access tags. Edges connect shared OSM node identifiers, with projected metric lengths and explicit foot one-way restrictions. Multi-source Dijkstra calculates nearest destinations for each category. Origins and destinations snap to the nearest included graph node within 100 m; both connector lengths are included.</p></article><article><h3>Interpretation and limits</h3><p>Modelled time uses a constant speed and approximate local metric projection. OSM completeness, access tags, way-center POIs, node snapping, pavement/road-crossing details, temporary closures, opening hours and traffic signals affect validity. Relation-only services are excluded. Results are screening estimates, not audited accessible routes, a disability-access assessment or official city coverage. No population data were used.</p></article><article><h3>Reproduce the analysis</h3><p>Download the derived grid and exact graph snapshot under ODbL, and use the Python workflow to regenerate data and figures. The source PBF checksum and timestamp are stored in the grid metadata.</p><div class="links"><a href="data.json" download>Grid and metadata (JSON)</a><a href="network.npz" download>Network snapshot (NPZ)</a><a href="analysis.py" download>Python analysis</a><a href="README.md" target="_blank" rel="noopener">Documentation</a><a href="DATA_LICENSE.txt" target="_blank" rel="noopener">Data license</a></div></article></div>
+    </section>
+  </main>
+  <footer><span>Münster Urban Accessibility Atlas · Kedir Kemal Hajisheko</span><span>Data: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0</span></footer>
+</body></html>
